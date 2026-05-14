@@ -1,0 +1,21 @@
+#!/bin/bash
+# Build/run script for FormFinder (song-form discovery).
+# Runs the unit tests, then analyzes every ./data/raw/*.wav -> ./data/form/*.form
+set -e
+
+PY=.venv/bin/python
+[ -x "$PY" ] || { echo "*** .venv not found -- run 'make env'"; exit 1; }
+
+echo "=== unit tests ==="
+$PY -m pytest tests/ -q
+
+echo
+echo "=== analyzing ./data/raw/*.wav ==="
+$PY discover_form.py
+
+echo
+echo "=== results ==="
+for f in data/form/*.form; do
+    echo "--- $f ---"
+    grep -E '^# (file|letter_form|label_form):' "$f"
+done

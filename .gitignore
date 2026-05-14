@@ -1,0 +1,16 @@
+# Python environment
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Source papers -- copyrighted, not redistributed (see papers/README.md)
+papers/*.pdf
+
+# Input audio -- may be copyrighted recordings; keep out of the repo
+data/raw/*.wav
+
+# Generated analysis output
+data/form/*.form
